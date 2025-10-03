@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HANFANDA Artisan Chocolate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0d0c;
+      --bg-card: #181311;
+      --accent-satin: #5a3b2e;
+      --accent-caramel: #a1663c;
+      --accent-cream: #f7e3c3;
+      --text-main: #f5f0eb;
+      --text-muted: rgba(245, 240, 235, 0.68);
+      --shadow-soft: 0 18px 45px rgba(15, 9, 6, 0.35);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --transition-base: 220ms ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, rgba(90, 59, 46, 0.18), transparent 55%), #0b0705;
+      color: var(--text-main);
+      line-height: 1.7;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 9, 6, 0.86);
+      border-bottom: 1px solid rgba(161, 102, 60, 0.18);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+    }
+
+    nav li a {
+      font-weight: 500;
+      transition: color var(--transition-base);
+    }
+
+    nav li a:hover { color: var(--accent-caramel); }
+
+    .nav-cta {
+      padding: 10px 22px;
+      background: linear-gradient(130deg, rgba(161, 102, 60, 0.92), rgba(90, 59, 46, 0.92));
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(161, 102, 60, 0.28);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(161, 102, 60, 0.38);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 96px 24px 120px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 120px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, #a77957, #5a3b2e);
+      color: #120a08;
+      box-shadow: 0 16px 38px rgba(161, 118, 87, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 48px rgba(161, 118, 87, 0.45);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(247, 227, 195, 0.4);
+      color: var(--text-main);
+      background: rgba(24, 19, 17, 0.65);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(24, 19, 17, 0.95);
+      box-shadow: 0 12px 32px rgba(24, 19, 17, 0.4);
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(24, 19, 17, 0.9), rgba(15, 9, 6, 0.9));
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: -120px -80px auto auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(161, 102, 60, 0.56), transparent 65%);
+      filter: blur(6px);
+      opacity: 0.8;
+      z-index: -1;
+      transform: rotate(12deg);
+    }
+
+    .hero-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-card p { color: var(--text-muted); }
+
+    .stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .stat-item span {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--accent-cream);
+    }
+
+    .badge {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: rgba(247, 227, 195, 0.1);
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 227, 195, 0.28);
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    section { margin-bottom: 120px; }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 38px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      margin-bottom: 16px;
+    }
+
+    .section-header p { color: var(--text-muted); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 26px;
+    }
+
+    .product-card {
+      background: rgba(24, 19, 17, 0.78);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      border: 1px solid rgba(161, 102, 60, 0.16);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 38px rgba(12, 8, 6, 0.45);
+    }
+
+    .product-card h3 { font-size: 1.28rem; margin-bottom: 12px; }
+
+    .product-meta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      color: var(--accent-cream);
+      font-size: 0.9rem;
+    }
+
+    .product-card p { color: var(--text-muted); margin-bottom: 18px; }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(90, 59, 46, 0.35);
+      color: var(--accent-cream);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 10px;
+    }
+
+    .product-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--accent-caramel);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 28px;
+    }
+
+    .feature-card {
+      background: linear-gradient(160deg, rgba(24, 18, 15, 0.92), rgba(15, 9, 6, 0.92));
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(161, 102, 60, 0.12);
+    }
+
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 18px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(161, 102, 60, 0.6), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+      padding-left: 22px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -14px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 227, 195, 0.88), rgba(161, 102, 60, 0.7));
+      box-shadow: 0 0 18px rgba(247, 227, 195, 0.45);
+    }
+
+    .timeline-item h4 { font-size: 1.15rem; margin-bottom: 6px; }
+    .timeline-item span {
+      color: var(--accent-cream);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .pairing-section {
+      background: rgba(15, 10, 8, 0.82);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      border: 1px solid rgba(161, 102, 60, 0.22);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pairing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .pairing-card {
+      background: rgba(24, 19, 17, 0.78);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid rgba(247, 227, 195, 0.08);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .pairing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 32px rgba(12, 8, 6, 0.45);
+    }
+
+    .pairing-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .pairing-card p { color: var(--text-muted); }
+
+    .pairing-notes {
+      list-style: none;
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .pairing-notes li::before {
+      content: '•';
+      color: var(--accent-caramel);
+      margin-right: 8px;
+    }
+
+    .experience-section .section-header { margin-bottom: 28px; }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 26px;
+    }
+
+    .experience-card {
+      background: linear-gradient(140deg, rgba(24, 18, 15, 0.9), rgba(15, 8, 6, 0.92));
+      border-radius: var(--radius-md);
+      padding: 30px;
+      border: 1px solid rgba(161, 102, 60, 0.22);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .experience-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+    }
+
+    .experience-card ul {
+      list-style: none;
+      color: var(--text-muted);
+      display: grid;
+      gap: 8px;
+    }
+
+    .experience-card ul li::before {
+      content: '—';
+      color: var(--accent-cream);
+      margin-right: 8px;
+    }
+
+    .experience-card a {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--accent-cream);
+      letter-spacing: 0.04em;
+    }
+
+    .experience-card a span {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .testimonial-section {
+      display: grid;
+      gap: 26px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .testimonial-card {
+      background: rgba(24, 19, 17, 0.82);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      border: 1px solid rgba(161, 102, 60, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-card::after {
+      content: '“';
+      position: absolute;
+      right: 20px;
+      bottom: -26px;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: rgba(161, 102, 60, 0.12);
+    }
+
+    .testimonial-quote { font-style: italic; margin-bottom: 16px; }
+    .testimonial-author { font-weight: 600; color: var(--accent-cream); }
+
+    .journal-section .section-header { margin-bottom: 28px; }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .journal-card {
+      background: rgba(24, 19, 17, 0.8);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid rgba(161, 102, 60, 0.16);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .journal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 32px rgba(12, 8, 6, 0.42);
+    }
+
+    .journal-date {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(247, 227, 195, 0.65);
+      margin-bottom: 8px;
+    }
+
+    .journal-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .journal-card p { color: var(--text-muted); }
+
+    .journal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-weight: 600;
+      color: var(--accent-caramel);
+      letter-spacing: 0.04em;
+    }
+
+    .journal-link::after { content: '→'; }
+
+    .faq-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    details {
+      background: rgba(24, 19, 17, 0.72);
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(161, 102, 60, 0.14);
+      transition: border var(--transition-base), background var(--transition-base);
+    }
+
+    details[open] {
+      border: 1px solid rgba(247, 227, 195, 0.35);
+      background: rgba(24, 19, 17, 0.9);
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    details summary::-webkit-details-marker { display: none; }
+
+    .newsletter {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: 40px;
+      background: linear-gradient(135deg, rgba(90, 59, 46, 0.25), rgba(15, 9, 6, 0.9));
+      border-radius: var(--radius-lg);
+      padding: 44px 48px;
+      border: 1px solid rgba(161, 102, 60, 0.25);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .newsletter h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .newsletter p { color: var(--text-muted); margin-bottom: 22px; }
+
+    .newsletter form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .newsletter input {
+      flex: 1 1 220px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 227, 195, 0.2);
+      background: rgba(12, 9, 7, 0.8);
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .wholesale-section {
+      margin-top: 90px;
+      padding: 44px 48px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(90, 59, 46, 0.32), rgba(15, 9, 6, 0.92));
+      border: 1px solid rgba(161, 102, 60, 0.25);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: 24px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .wholesale-section p {
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    .cta-banner {
+      margin-top: 90px;
+      padding: 46px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(115deg, rgba(24, 18, 15, 0.92), rgba(15, 9, 6, 0.96));
+      border: 1px solid rgba(161, 102, 60, 0.22);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cta-banner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      margin-bottom: 18px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .order-section {
+      background: rgba(12, 8, 6, 0.82);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(161, 102, 60, 0.2);
+    }
+
+    .order-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 22px 26px;
+      margin-top: 32px;
+    }
+
+    .order-form-grid label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .order-form-grid input,
+    .order-form-grid select,
+    .order-form-grid textarea {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(247, 227, 195, 0.22);
+      background: rgba(18, 12, 9, 0.8);
+      color: var(--text-main);
+      font-size: 1rem;
+      transition: border var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .order-form-grid input:focus,
+    .order-form-grid select:focus,
+    .order-form-grid textarea:focus {
+      outline: none;
+      border-color: rgba(247, 227, 195, 0.55);
+      box-shadow: 0 0 0 4px rgba(247, 227, 195, 0.12);
+    }
+
+    .order-form-grid textarea { min-height: 140px; resize: vertical; }
+    .order-form-grid .full-width { grid-column: 1 / -1; }
+
+    .form-note {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 16px;
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, #2aae4b, #128c7e);
+      color: #fff;
+      padding: 16px 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 18px 30px rgba(18, 140, 126, 0.4);
+      font-weight: 600;
+      z-index: 100;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 36px rgba(18, 140, 126, 0.48);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(15, 9, 6, 0.85);
+      color: var(--accent-cream);
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 227, 195, 0.25);
+      font-weight: 600;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+      transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+      z-index: 99;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-4px);
+      background: rgba(15, 9, 6, 0.95);
+      box-shadow: 0 22px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    footer {
+      background: rgba(9, 6, 5, 0.9);
+      border-top: 1px solid rgba(161, 102, 60, 0.18);
+      padding: 48px 24px;
+    }
+
+    .footer-content {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 28px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .footer-column h4 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 16px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom {
+      margin-top: 32px;
+      text-align: center;
+      color: rgba(245, 240, 235, 0.45);
+      font-size: 0.88rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .social-links a {
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(161, 102, 60, 0.22);
+      transition: color var(--transition-base), border var(--transition-base);
+    }
+
+    .social-links a:hover {
+      color: var(--accent-cream);
+      border-bottom-color: rgba(247, 227, 195, 0.6);
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .newsletter { grid-template-columns: 1fr; padding: 36px; }
+      .feature-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+      nav ul { display: none; }
+      .order-form-grid { grid-template-columns: 1fr; }
+      .floating-wa {
+        right: 18px;
+        left: 18px;
+        justify-content: center;
+      }
+      .wholesale-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .wholesale-section .hero-buttons {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-container { flex-wrap: wrap; gap: 12px; }
+      .nav-cta { width: 100%; text-align: center; }
+      main { padding: 72px 20px 100px; }
+      .hero-card { padding: 30px; }
+      .stats { flex-direction: column; gap: 16px; }
+      .pairing-section { padding: 34px 26px; }
+      .experience-card { padding: 26px; }
+      .newsletter { padding: 28px; }
+      .order-section { padding: 32px 24px; }
+      .cta-banner { padding: 32px 24px; }
+      .wholesale-section { padding: 32px 24px; }
+      .back-to-top {
+        bottom: 92px;
+        left: 18px;
+        right: 18px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="nav-container">
+      <div class="logo">HANFANDA</div>
+      <nav>
+        <ul>
+          <li><a href="#koleksi">Koleksi</a></li>
+          <li><a href="#kenapa">Keunggulan</a></li>
+          <li><a href="#pairing">Pairing</a></li>
+          <li><a href="#sustain">Keberlanjutan</a></li>
+          <li><a href="#order-form">Order</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="#order-form">Pesan Sekarang</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>HANFANDA Artisan Chocolate</h1>
+        <p>Cokelat batang premium dengan kakao single-origin, gula kelapa alami, dan tempering presisi—diracik khusus oleh HANFANDA untuk memanjakan indera.</p>
+        <div class="hero-buttons">
+          <a class="btn-primary" href="#koleksi">Jelajahi Varian</a>
+          <a class="btn-secondary" href="#order-form">Form Pemesanan</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="badge">Batch #HF-72</span>
+        <h2>72% Kakao Ugandan Midnight Roast</h2>
+        <p>Aroma karamel malt, nuansa beri hitam, dan aftertaste espresso. Dibuat untuk momen elegan, dari pasangan wine hingga kopi cold brew.</p>
+        <div class="stats">
+          <div class="stat-item">
+            <span>72%</span>
+            Kakao Single-Origin
+          </div>
+          <div class="stat-item">
+            <span>12 Jam</span>
+            Konsching Perlahan
+          </div>
+          <div class="stat-item">
+            <span>0%</span>
+            Pengawet Buatan
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="koleksi">
+      <div class="section-header">
+        <h2>Signature Collection</h2>
+        <p>Paket rasa yang elegan khas HANFANDA, setiap batang memadukan tampilan menawan dengan cita rasa mendalam.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <span class="tag">Terlaris</span>
+          <h3>Velvet Sea Salt Caramel</h3>
+          <div class="product-meta">
+            <span>65% Kakao</span>
+            <span>35g / batang</span>
+          </div>
+          <p>Karamel homemade butter Belgia dan garam laut Bali menghadirkan manis-gurih yang lembut nan mewah.</p>
+          <div class="product-cta">
+            <span>\$4.80 / pcs</span>
+            <a href="#order-form">Pesan →</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <h3>Midnight Almond Praline</h3>
+          <div class="product-meta">
+            <span>75% Kakao</span>
+            <span>40g / batang</span>
+          </div>
+          <p>Lapisan praline almond panggang, tekstur renyah halus dengan aroma kacang yang hangat.</p>
+          <div class="product-cta">
+            <span>\$5.10 / pcs</span>
+            <a href="#order-form">Pesan →</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <span class="tag">Vegan</span>
+          <h3>Amber Citrus Harmony</h3>
+          <div class="product-meta">
+            <span>68% Kakao</span>
+            <span>32g / batang</span>
+          </div>
+          <p>Infus citrus madu dan kelopak jeruk memberikan sensasi segar, floral, dan aftertaste madu yang memikat.</p>
+          <div class="product-cta">
+            <span>\$4.60 / pcs</span>
+            <a href="#order-form">Pesan →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="kenapa">
+      <div class="section-header">
+        <h2>Mengapa HANFANDA?</h2>
+        <p>Dari pemilihan biji hingga pengemasan, HANFANDA memperlakukan cokelat sebagai karya seni yang memadukan rasa, tekstur, dan cerita keberlanjutan.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌱</div>
+          <h3>Fair-Trade & Transparan</h3>
+          <p>Kemitraan langsung dengan petani kakao memastikan kualitas tertinggi dan kesejahteraan komunitas perkebunan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3>Tempering Presisi</h3>
+          <p>Teknik tempering tiga fase menghasilkan kilau glassy dan tekstur snap yang memuaskan.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🥇</div>
+          <h3>Penghargaan Global</h3>
+          <p>Pemenang Gold Bean Award 2024 untuk kategori cokelat artisan Asia Tenggara.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sustain">
+      <div class="section-header">
+        <h2>Perjalanan Keberlanjutan</h2>
+        <p>HANFANDA memastikan setiap batang cokelat meninggalkan jejak positif untuk bumi dan komunitas di baliknya.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span>2021</span>
+          <h4>Kakao Rainforest-Alliance</h4>
+          <p>100% biji kakao berasal dari kebun agroforestri yang menjaga biodiversitas.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span>2022</span>
+          <h4>Kemasan Kompos</h4>
+          <p>Foil berbasis selulosa bersertifikasi FSC menggantikan plastik konvensional.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span>2024</span>
+          <h4>Produksi Netral Emisi</h4>
+          <p>Panel surya dan offset karbon menjadikan fasilitas HANFANDA netral emisi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pairing" class="pairing-section">
+      <div class="section-header">
+        <h2>Flavor Pairing Guide</h2>
+        <p>Racikan pairing andalan HANFANDA untuk membantu pelanggan memilih minuman dan kudapan pendamping terbaik.</p>
+      </div>
+      <div class="pairing-grid">
+        <article class="pairing-card">
+          <h3>Midnight Almond × Espresso</h3>
+          <p>Intensitas 75% kakao berpadu sempurna dengan crema espresso yang pekat.</p>
+          <ul class="pairing-notes">
+            <li>Gunakan espresso ristretto untuk menonjolkan nutty praline.</li>
+            <li>Taburi sedikit bubuk kayu manis untuk aroma hangat.</li>
+            <li>Sajikan cokelat pada suhu ruang 18°C.</li>
+          </ul>
+        </article>
+        <article class="pairing-card">
+          <h3>Velvet Caramel × Sparkling Tea</h3>
+          <p>Gelembung lembut membantu “membersihkan” palate dari karamel butter yang kaya.</p>
+          <ul class="pairing-notes">
+            <li>Pilih sparkling tea dengan hint citrus atau jasmine.</li>
+            <li>Tambahkan irisan lemon kering sebagai garnish.</li>
+            <li>Ideal disajikan sebagai welcome drink event.</li>
+          </ul>
+        </article>
+        <article class="pairing-card">
+          <h3>Amber Citrus × Brie Cheese</h3>
+          <p>Perpaduan rasa segar floral dan tekstur lembut keju menciptakan kontras mewah.</p>
+          <ul class="pairing-notes">
+            <li>Gunakan Brie suhu ruang agar lemaknya meleleh lembut.</li>
+            <li>Teteskan madu lawang untuk sentuhan floral tambahan.</li>
+            <li>Sajikan bersama crackers gandum tipis.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience-section">
+      <div class="section-header">
+        <h2>HANFANDA Experience</h2>
+        <p>Paket eksklusif bagi penikmat cokelat yang ingin merasakan lebih dari sekadar gigitan—ini tentang cerita di balik setiap batang.</p>
+      </div>
+      <div class="experience-grid">
+        <article class="experience-card">
+          <h3>Chef’s Table Tasting</h3>
+          <p>Private session 6 kursi di atelier HANFANDA dengan guided tasting oleh chocolatier utama.</p>
+          <ul>
+            <li>7 varian cokelat + 3 komposisi dessert mini</li>
+            <li>Pairing wine/coffee optional</li>
+            <li>Souvenir limited bar edisi khusus</li>
+          </ul>
+          <a href="mailto:experience@hanfanda.id?subject=Reservasi%20Chef%27s%20Table%20HANFANDA">
+            <span>✉</span> Reservasi via Email
+          </a>
+        </article>
+        <article class="experience-card">
+          <h3>HANFANDA Inner Circle</h3>
+          <p>Keanggotaan loyalis dengan drop batch eksperimental dan akses pre-order hampers premier.</p>
+          <ul>
+            <li>6 kali pengiriman batch eksklusif/tahun</li>
+            <li>Diskon 12% untuk hampers korporat</li>
+            <li>Undangan kelas pairing virtual</li>
+          </ul>
+          <a href="https://wa.me/6287848707273?text=Halo%20HANFANDA%2C%20saya%20ingin%20bergabung%20dengan%20Inner%20Circle." target="_blank" rel="noopener">
+            <span>💬</span> Tanya Benefit Lengkap
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-header">
+        <h2>Suara Pecinta HANFANDA</h2>
+        <p>Testimoni mereka yang tak bisa berhenti membuka bungkus HANFANDA Artisan Chocolate.</p>
+      </div>
+      <div class="testimonial-section">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Setiap varian punya karakter unik. Midnight Almond membuat wine pairing jadi semakin berkelas!"</p>
+          <p class="testimonial-author">— Laras, Sommelier</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Tekstur snap-nya bikin nagih. Menu pendamping espresso paling favorit di coffee shop kami."</p>
+          <p class="testimonial-author">— Arvin, Pemilik Kopi Sudut</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Packaging elegan, rasa sophisticated. Kado klien premium? HANFANDA jawabannya."</p>
+          <p class="testimonial-author">— Nadya, Konsultan Brand</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal-section">
+      <div class="section-header">
+        <h2>Chef’s Journal</h2>
+        <p>Kilas balik eksperimen rasa, cerita petani kakao, dan tips plating dessert versi HANFANDA.</p>
+      </div>
+      <div class="journal-grid">
+        <article class="journal-card">
+          <span class="journal-date">Feb 2025</span>
+          <h3>Menyelaraskan Kakao Uganda & Citrus Nusantara</h3>
+          <p>Perjalanan mencari level acidity yang pas agar citrus infusion tetap menonjol di tengah profil rasa dark chocolate.</p>
+          <a class="journal-link" href="#">Baca insight</a>
+        </article>
+        <article class="journal-card">
+          <span class="journal-date">Jan 2025</span>
+          <h3>Profil Petani: Keluarga Nalubale</h3>
+          <p>Kisah keluarga penghasil kakao di Bukomansimbi yang menjadi pemasok utama batch HANFANDA.</p>
+          <a class="journal-link" href="#">Kenali mereka</a>
+        </article>
+        <article class="journal-card">
+          <span class="journal-date">Des 2024</span>
+          <h3>Dessert Plating: Snap & Crunch Pairing</h3>
+          <p>Tips plating dessert dua tekstur menggunakan cokelat HANFANDA untuk hidangan penutup restoran fine dining.</p>
+          <a class="journal-link" href="#">Lihat resep</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="order-form" class="order-section">
+      <div class="section-header">
+        <h2>Form Pemesanan Resmi HANFANDA</h2>
+        <p>Isi data berikut. Tim HANFANDA akan menghubungi Anda untuk konfirmasi pembayaran dan jadwal pengiriman.</p>
+      </div>
+      <form action="https://formspree.io/f/yourFormID" method="POST">
+        <div class="order-form-grid">
+          <div>
+            <label for="customer-name">Nama Lengkap</label>
+            <input id="customer-name" name="Nama" type="text" placeholder="Nama pemesan" required>
+          </div>
+          <div>
+            <label for="customer-email">Email</label>
+            <input id="customer-email" name="Email" type="email" placeholder="Email aktif" required>
+          </div>
+          <div>
+            <label for="customer-phone">Nomor WhatsApp</label>
+            <input id="customer-phone" name="Nomor WhatsApp" type="tel" placeholder="Contoh: +62 878-4870-7273" required>
+          </div>
+          <div>
+            <label for="product-variant">Varian Cokelat</label>
+            <select id="product-variant" name="Varian" required>
+              <option value="" disabled selected>Pilih varian</option>
+              <option>Velvet Sea Salt Caramel (65% Kakao)</option>
+              <option>Midnight Almond Praline (75% Kakao)</option>
+              <option>Amber Citrus Harmony (68% Kakao)</option>
+              <option>Paket Hampers Premium</option>
+            </select>
+          </div>
+          <div>
+            <label for="quantity">Jumlah Batang</label>
+            <input id="quantity" name="Jumlah" type="number" min="1" placeholder="Contoh: 5" required>
+          </div>
+          <div>
+            <label for="delivery-date">Tanggal Kebutuhan</label>
+            <input id="delivery-date" name="Tanggal Kebutuhan" type="date" required>
+          </div>
+          <div class="full-width">
+            <label for="address">Alamat Pengiriman</label>
+            <textarea id="address" name="Alamat" placeholder="Tulis alamat lengkap beserta catatan patokan" required></textarea>
+          </div>
+          <div class="full-width">
+            <label for="notes">Catatan Tambahan</label>
+            <textarea id="notes" name="Catatan" placeholder="Permintaan khusus, ucapan kartu, jadwal pengiriman, dll."></textarea>
+          </div>
+        </div>
+        <div class="hero-buttons" style="margin-top: 28px;">
+          <button class="btn-primary" type="submit">Kirim Pesanan</button>
+          <a class="btn-secondary" href="https://wa.me/6287848707273?text=Halo%20HANFANDA%2C%20saya%20ingin%20memesan%20cokelat%20artisan." target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+        </div>
+        <p class="form-note">Dengan mengirimkan form, Anda menyetujui pemrosesan data pribadi untuk kebutuhan pemesanan HANFANDA.</p>
+      </form>
+    </section>
+
+    <section id="faq" class="newsletter">
+      <div>
+        <h3>Pertanyaan yang Sering Muncul</h3>
+        <p>Buka detil di bawah. Jika masih butuh bantuan, sentuh tombol WhatsApp hijau mengambang di pojok.</p>
+        <details>
+          <summary>Bagaimana cara penyimpanan terbaik?</summary>
+          <p>Simpan pada suhu 16–20°C, ruang kering, dan jauh dari sinar matahari langsung untuk mencegah blooming.</p>
+        </details>
+        <details>
+          <summary>Apakah tersedia paket hadiah kustom?</summary>
+          <p>Ya. HANFANDA menyediakan hampers dengan kartu ucapan personal dan ribbon sesuai tema acara.</p>
+        </details>
+        <details>
+          <summary>Apakah ada varian vegan?</summary>
+          <p>Amber Citrus Harmony dan Dark Noir Classic 70% sepenuhnya plant-based tanpa bahan turunan susu.</p>
+        </details>
+        <details>
+          <summary>Metode pembayaran?</summary>
+          <p>Transfer bank, e-wallet Indonesia, kartu kredit, dan pembayaran B2B via invoicing.</p>
+        </details>
+      </div>
+      <div>
+        <h3>Dapatkan Batch Terbatas</h3>
+        <p>Daftarkan email Anda untuk rilis eksklusif, kelas pairing, dan promo musiman dari HANFANDA.</p>
+        <form>
+          <input type="email" name="email" placeholder="Email Anda" required>
+          <button class="btn-primary" type="submit">Kirim Saya Manisnya</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="wholesale-section">
+      <div>
+        <h3>Wholesale & Event Collaboration</h3>
+        <p>HANFANDA siap mendukung hotel, event planner, gifting agency, dan wedding organizer dengan batch custom, opsi private label, serta training barista pairing.</p>
+      </div>
+      <div class="hero-buttons">
+        <a class="btn-secondary" href="mailto:partnership@hanfanda.id?subject=Kolaborasi%20Wholesale%20HANFANDA">Ajukan Proposal</a>
+        <a class="btn-primary" href="https://wa.me/6287848707273?text=Halo%20HANFANDA%2C%20saya%20ingin%20membahas%20kolaborasi%20event." target="_blank" rel="noopener">Diskusi via WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <h3>Rayakan Momen dengan HANFANDA</h3>
+      <p>Dari rapat penting, lamaran, hingga self-care setelah deadline, biarkan HANFANDA Artisan Chocolate jadi pasangan manis yang tak terlupakan.</p>
+      <a class="btn-primary" href="#order-form">Pesan Sekarang</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h4>HANFANDA Atelier</h4>
+        <p>Kawasan Senopati 88<br>Jakarta Selatan</p>
+        <p>Email: hello@hanfanda.id<br>Telepon: +62 878-4870-7273</p>
+      </div>
+      <div class="footer-column">
+        <h4>Jam Operasional</h4>
+        <ul>
+          <li>Senin–Jumat: 09.00 – 20.00</li>
+          <li>Sabtu: 10.00 – 22.00</li>
+          <li>Minggu: 10.00 – 18.00</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Tautan Cepat</h4>
+        <ul>
+          <li><a href="#koleksi">Katalog</a></li>
+          <li><a href="#kenapa">Tentang Kami</a></li>
+          <li><a href="#pairing">Pairing Guide</a></li>
+          <li><a href="#order-form">Form Pemesanan</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Terhubung</h4>
+        <div class="social-links">
+          <a href="https://instagram.com/hanfanda">Instagram</a>
+          <a href="https://tiktok.com/@hanfanda">TikTok</a>
+          <a href="https://youtube.com/@hanfanda">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 HANFANDA Artisan Chocolate. Semua hak terlindungi dan selalu manis.
+    </div>
+  </footer>
+
+  <a class="floating-wa" href="https://wa.me/6287848707273?text=Halo%20HANFANDA%2C%20saya%20ingin%20bertanya%20tentang%20cokelat%20artisan%20Anda." target="_blank" rel="noopener">
+    💬 Chat WhatsApp
+  </a>
+  <a class="back-to-top" href="#top">↑ Kembali ke Atas</a>
+</body>
+</html>
