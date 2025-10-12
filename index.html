@@ -16,16 +16,16 @@
                 <img src="assets/hanif-fc-logo.png" alt="Logo HANIF FC" />
                 <span>HANIF FC</span>
             </div>
-            <button class="toggle-nav" aria-label="Buka menu">
+            <button class="toggle-nav" aria-label="Buka menu navigasi" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
-            <ul class="nav-links">
-                <li><a href="#beranda">Beranda</a></li>
-                <li><a href="#tentang">Tentang</a></li>
-                <li><a href="#jadwal">Jadwal</a></li>
-                <li><a href="#skuad">Skuad</a></li>
-                <li><a href="#galeri">Galeri</a></li>
-                <li><a href="#kontak">Kontak</a></li>
+            <ul class="nav-links" role="menu">
+                <li><a href="#beranda" role="menuitem">Beranda</a></li>
+                <li><a href="#tentang" role="menuitem">Tentang</a></li>
+                <li><a href="#jadwal" role="menuitem">Jadwal</a></li>
+                <li><a href="#skuad" role="menuitem">Skuad</a></li>
+                <li><a href="#galeri" role="menuitem">Galeri</a></li>
+                <li><a href="#kontak" role="menuitem">Kontak</a></li>
             </ul>
         </nav>
 
@@ -74,7 +74,7 @@
             </div>
         </section>
 
-        <section class="prestasi page-section">
+        <section class="prestasi page-section" id="prestasi">
             <div class="container">
                 <div class="section-heading center">
                     <span class="eyebrow">Prestasi</span>
@@ -106,10 +106,10 @@
                     <span class="eyebrow">Agenda</span>
                     <h2>Jadwal Pertandingan Terkini</h2>
                 </div>
-                <div class="jadwal-controls">
-                    <button class="btn tertiary active" data-filter="semua">Semua</button>
-                    <button class="btn tertiary" data-filter="kandang">Kandang</button>
-                    <button class="btn tertiary" data-filter="tandang">Tandang</button>
+                <div class="jadwal-controls" role="tablist">
+                    <button class="btn tertiary active" data-filter="semua" role="tab" aria-selected="true">Semua</button>
+                    <button class="btn tertiary" data-filter="kandang" role="tab" aria-selected="false">Kandang</button>
+                    <button class="btn tertiary" data-filter="tandang" role="tab" aria-selected="false">Tandang</button>
                 </div>
                 <div class="list-stack">
                     <article class="jadwal-item" data-type="kandang">
@@ -171,12 +171,12 @@
                         <div class="player-info">
                             <h3>Ahmad Pradana</h3>
                             <span class="player-position">Benteng Belakang</span>
-                            <p>Penguasa duel udara, dengan konsistensi berkelas untuk menjaga clean sheet.</p>
+                            <p>Penguasa duel udara dengan catatan tekel bersih yang mengagumkan.</p>
                         </div>
                     </article>
                     <article class="player-card">
                         <div class="player-image">
-                            <img src="assets/player-goalkeeper-placeholder.jpg" alt="Kiper HANIF FC" />
+                            <img src="assets/player-goalkeeper-placeholder.jpg" alt="Penjaga gawang HANIF FC" />
                         </div>
                         <div class="player-info">
                             <h3>Maryam Dewi</h3>
@@ -202,7 +202,7 @@
                     </figure>
                     <figure class="galeri-item">
                         <img src="assets/gallery-training-placeholder.jpg" alt="Latihan HANIF FC" />
-                        <figcaption>Latihan intensif Pra Laga</figcaption>
+                        <figcaption>Latihan Intensif Pra Laga</figcaption>
                     </figure>
                     <figure class="galeri-item">
                         <img src="assets/gallery-fans-placeholder.jpg" alt="Suporter HANIF FC" />
