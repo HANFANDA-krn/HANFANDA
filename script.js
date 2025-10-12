@@ -9,21 +9,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactForm = document.querySelector('.kontak-form');
     const feedback = document.querySelector('.form-feedback');
 
-    /* Navigasi responsive */
+    /* Navigasi responsif */
     navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!expanded));
         navLinks.classList.toggle('open');
-        navToggle.classList.toggle('active');
     });
 
     navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => navLinks.classList.remove('open'));
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        });
     });
 
-    /* Filter Jadwal */
+    /* Filter jadwal */
     filterButtons.forEach(button => {
         button.addEventListener('click', () => {
-            filterButtons.forEach(btn => btn.classList.remove('active'));
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-selected', 'false');
+            });
             button.classList.add('active');
+            button.setAttribute('aria-selected', 'true');
 
             const filter = button.dataset.filter;
             jadwalItems.forEach(item => {
@@ -39,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* Slider Testimoni */
+    /* Slider testimoni */
     let currentIndex = 0;
     const showTestimonial = index => {
         testiCards.forEach((card, idx) => {
@@ -59,11 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     nextBtn.addEventListener('click', goToNext);
     prevBtn.addEventListener('click', goToPrev);
-
-    // Auto-play setiap 6 detik
     setInterval(goToNext, 6000);
 
-    /* Form Kontak (dummy handler) */
+    /* Form kontak (dummy handler) */
     contactForm.addEventListener('submit', event => {
         event.preventDefault();
         feedback.classList.remove('hidden');
